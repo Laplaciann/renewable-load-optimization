@@ -91,7 +91,7 @@ if run_button:
     }
 
     response = requests.post(
-        "http://127.0.0.1:8000/simulate",
+        "http://backend:8000/simulate",
         json=payload,
     )
 

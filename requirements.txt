@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+streamlit
+pandas
+numpy
+matplotlib
+plotly
+pulp
+sqlalchemy
+psycopg2-binary
+requests

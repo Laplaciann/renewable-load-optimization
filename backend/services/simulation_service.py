@@ -33,6 +33,9 @@ from backend.optimizer.dispatch_optimizer import (
     DispatchOptimizer,
 )
 
+from backend.database.db import SessionLocal
+
+from backend.database.models import SimulationRun
 
 def run_simulation(request):
 
@@ -129,6 +132,37 @@ def run_simulation(request):
     optimizer.solve()
 
     results = optimizer.results()
+
+    # =====================================
+    # SAVE TO DATABASE
+    # =====================================
+
+    db = SessionLocal()
+
+    simulation = SimulationRun(
+
+        total_compute_energy=float(
+            results["optimized_compute"].sum()
+        ),
+
+        total_grid_import=float(
+            results["optimized_grid_import"].sum()
+        ),
+
+        final_battery_soc=float(
+            results["optimized_soc"].iloc[-1]
+        ),
+
+        average_price=float(
+            results["price"].mean()
+        ),
+    )
+
+    db.add(simulation)
+
+    db.commit()
+
+    db.close()
 
     # =====================================
     # METRICS

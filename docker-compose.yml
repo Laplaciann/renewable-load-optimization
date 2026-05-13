@@ -1,0 +1,63 @@
+services:
+
+  backend:
+
+    build:
+
+      context: .
+
+      dockerfile: docker/backend.Dockerfile
+
+    container_name: renewopt_backend
+
+    ports:
+
+      - "8000:8000"
+
+  dashboard:
+
+    build:
+
+      context: .
+
+      dockerfile: docker/dashboard.Dockerfile
+
+    container_name: renewopt_dashboard
+
+    ports:
+
+      - "8501:8501"
+
+    depends_on:
+
+      - backend
+
+    volumes:
+
+      - .:/app:Z
+
+  postgres:
+
+    image: postgres:16
+
+    container_name: renewopt_postgres
+
+    environment:
+
+      POSTGRES_USER: renewopt
+
+      POSTGRES_PASSWORD: renewopt
+
+      POSTGRES_DB: renewopt_db
+
+    ports:
+
+      - "5433:5432"
+
+    volumes:
+
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+
+  postgres_data:
